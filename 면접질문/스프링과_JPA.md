@@ -1,4 +1,4 @@
-# Spring & JPA
+# 스프링과 JPA
 
 ## JPA
 
