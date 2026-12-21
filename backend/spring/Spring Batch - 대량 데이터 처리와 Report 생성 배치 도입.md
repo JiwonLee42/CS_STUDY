@@ -227,8 +227,13 @@ return new StepBuilder("sendNotificationStep", jobRepository)
 
 ### Tasklet
 
-단일 작업을 수행하는 `Step`의 다른 형태다.
+단일 작업을 수행하는 `Step`의 다른 형태다. 즉 스탭인데 구현 방식이 Tasklet인 것
+
 배치에서 일반적인 Reader-Processor-Writer 사이클 없이, 메서드를 하나 실행하고 끝이다.
+청크 기반 처리가 아니라, 순회 호출 ItemWriter 기능을 제공하는 것
+반복 읽기를 하거나 Reader, Writer를 만들 필요가 없다. 
+
+
 
 ```java
 @Bean

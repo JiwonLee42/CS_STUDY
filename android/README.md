@@ -6,6 +6,10 @@
 
 - `kotlin/`
 - `compose/`
+  - [Lazy 레이아웃](compose/lazy-layouts.md)
+  - [비동기 처리와 다양한 UI 요소 (SideEffect, Pager, BottomSheet, Coil)](compose/side-effects-pager-coil.md)
+- `reference/`
+  - [yappu-world-android 코드 분석](reference/yappu-world-android.md)
 
 ## 문서 작성 포인트
 

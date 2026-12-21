@@ -30,13 +30,14 @@
 
 **AOP 프록시 + TaskExecutor의 조합**.
 
-- 프록시란 런타임에 만들어지는 "원본을 감싼 가짜 객체". CGLIB(상속 기반)이 Spring Boot 2.x부터 기본값이라 **인터페이스/Impl 따로 안 만들어도 됨**.
-- 프록시는 **빈 주입을 통해야만 동작**. 직접 `new`, `this.method()` self-invocation은 우회됨.
-- 프록시는 DispatcherServlet과 별개 층위. 빈 생성 시점에 컨테이너 안에 만들어져서 빈 호출을 가로챔.
+-  Spring Context에 등록되어 있는 Async Bean이 호출되면 Spring이 개입해서, 해당 Async Bean을 프록시 객체로 Wrapping함
+- 즉 컨테이너에 의해서 빈으로 등록되는 시점에 프록시 객체화를 함
+- 호출된 객체는 AOP를 통해서 만들어진 프록시인, 객체화된 Async Bean을 참조
+
 
 호출 흐름: 호출자 → 프록시 → `TaskExecutor.submit(Runnable)` → 즉시 return → 워커 스레드가 큐에서 꺼내 실행.
 
-## 4. TaskExecutor 함정 (가장 중요)
+## 4. TaskExecutor 함정
 
 **기본값 절대 신뢰 금지**.
 
@@ -91,9 +92,3 @@
 - 실패 시 재시도 카운트, 임계치 넘으면 FAILED
 
 `@Async`는 happy path 최적화, Outbox는 안전망. **대체 관계가 아니라 조합**.
-
----
-
-## 면접용 한 줄 요약
-
-> "월간 큐레이션 알림을 `@TransactionalEventListener` + `@Async`로 처리하다가 서버 다운을 겪고, `@Async` 내부 동작(AOP 프록시 + ThreadPoolExecutor)을 다시 들여다봤다. core != max + 큰 queue 설정 때문에 max 풀이 도달 못 하는 구조였고, 큐에 캡처된 객체들이 메모리 압박을 만들었다. 단기적으론 풀 설정 재조정 + graceful shutdown 추가, 중장기적으론 알림 누락 방지를 위한 outbox 패턴 또는 Spring Batch Step 분리를 검토 중."
