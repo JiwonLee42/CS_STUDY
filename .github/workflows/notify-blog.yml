@@ -1,0 +1,23 @@
+name: Update blog
+# 이 저장소에 푸시하면 블로그(JiwonLee42/dev-blog)에 다시 배포하라고 알린다.
+# 필요한 것: 저장소 Settings → Secrets → Actions에 BLOG_DISPATCH_TOKEN
+#   (dev-blog 저장소에 Contents: Read and write 권한이 있는 fine-grained 토큰)
+# 토큰이 없으면 아무것도 하지 않고, 블로그가 한 시간마다 알아서 가져간다.
+on:
+  push:
+    branches: [main]
+    paths: ["**.md"]
+  workflow_dispatch:
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TOKEN: ${{ secrets.BLOG_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "BLOG_DISPATCH_TOKEN이 없어서 건너뜀 (블로그는 한 시간 안에 반영)"; exit 0; fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/JiwonLee42/dev-blog/dispatches \
+            -d '{"event_type":"cs-study-updated"}'
