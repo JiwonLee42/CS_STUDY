@@ -17,3 +17,15 @@
 
 <hr>
 </details>
+
+<details>
+<summary>Liveness Probe와 Readiness Probe의 차이는?</summary>
+
+<hr>
+
+- **Readiness**: 컨테이너가 요청을 받을 준비가 됐는지 확인. 실패하면 트래픽 대상에서만 제외되고 재시작은 하지 않음. 의존하는 DB 등이 준비되기 전에 트래픽을 받지 않게 할 때 사용
+- **Liveness**: 컨테이너가 살아 있는지 확인. 계속 실패하면 쿠버네티스가 컨테이너를 재시작해 되살림
+- 둘을 구분하지 않고 Liveness만 쓰면 초기 구동이 느린 컨테이너가 준비되기 전에 재시작되어 크래시 루프에 빠질 수 있음
+
+<hr>
+</details>

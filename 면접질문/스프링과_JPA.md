@@ -33,3 +33,19 @@
 
 <hr>
 </details>
+
+## Spring MVC
+
+<details>
+<summary>Spring MVC의 요청 처리 흐름(DispatcherServlet)을 설명해주세요.</summary>
+
+<hr>
+
+- 전체 순서: Filter 체인 → DispatcherServlet(프런트 컨트롤러) → HandlerMapping → Interceptor `preHandle` → HandlerAdapter → 컨트롤러 → 반환 처리 → `postHandle`(→ `afterCompletion`)
+- HandlerMapping이 요청 URL에 맞는 핸들러(컨트롤러 메서드)를 찾고, HandlerAdapter가 ArgumentResolver로 파라미터를 바인딩해 핸들러를 실행
+- 컨트롤러는 비즈니스 로직을 호출해 결과를 받고, 모델에 뷰에 쓸 데이터를 담음
+- 반환 처리: `@ResponseBody`·`@RestController`면 HttpMessageConverter가 JSON으로 직렬화해 응답 본문에 씀(뷰 없음). 뷰 이름을 반환하면 ViewResolver가 뷰를 찾아 렌더링
+- Filter는 서블릿 컨테이너 레벨이라 스프링 빈 접근이 어렵고, Interceptor는 스프링 컨텍스트 안이라 빈 접근이 가능
+
+<hr>
+</details>
