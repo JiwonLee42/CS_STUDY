@@ -49,3 +49,14 @@
 
 <hr>
 </details>
+
+<details>
+<summary>@Controller와 @RestController의 차이는?</summary>
+
+<hr>
+
+- `@Controller`: 문자열을 반환하면 뷰 이름으로 보고 `ViewResolver`가 화면을 찾음. JSON을 내려주려면 `@ResponseBody`가 필요
+- `@RestController`: `@Controller` + `@ResponseBody`. 반환 객체를 `HttpMessageConverter`가 JSON 등으로 변환하며 REST API에 사용
+
+<hr>
+</details>

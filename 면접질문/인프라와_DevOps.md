@@ -29,3 +29,17 @@
 
 <hr>
 </details>
+
+<details>
+<summary>Docker Compose와 Kubernetes의 차이는?</summary>
+
+<hr>
+
+- **Compose**: 서버 한 대에서 여러 컨테이너와 네트워크를 파일 하나로 정의해 함께 실행. 로컬이나 소규모에 적합
+- **Kubernetes**: 여러 서버(노드)를 묶어 파드를 배치·관리. 운영 규모에 적합하지만 복잡함
+- 부하에 따른 오토스케일링, 죽은 파드 교체, 롤링 업데이트와 롤백을 지원
+- 프로세스가 죽으면 재시작하고, liveness probe는 살아 있지만 멈춘 상태를 감지해 재시작
+- ConfigMap·Secret으로 설정을 분리하고 Ingress로 HTTP 라우팅
+
+<hr>
+</details>
