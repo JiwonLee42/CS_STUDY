@@ -31,6 +31,20 @@
 </details>
 
 <details>
+<summary>Dockerfile의 레이어 캐싱은 어떻게 동작하나요?</summary>
+
+<hr>
+
+명령어마다 레이어가 만들어지고, 이전 빌드와 같으면 저장해 둔 레이어를 재사용함
+
+- `COPY`는 복사하는 파일 내용이 같은지, `RUN`은 명령어가 같고 위 레이어가 그대로인지를 봄
+- 한 레이어가 다시 만들어지면 그 아래 레이어도 모두 다시 실행됨
+- 의존성 파일(`package.json`)을 먼저 복사해 `npm install`을 하고 소스를 나중에 복사하면, 소스만 고쳤을 때 설치를 건너뛰어 빌드가 빨라짐
+
+<hr>
+</details>
+
+<details>
 <summary>Docker Compose와 Kubernetes의 차이는?</summary>
 
 <hr>
