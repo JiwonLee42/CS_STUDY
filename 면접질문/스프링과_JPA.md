@@ -1,5 +1,23 @@
 # 스프링과 JPA
 
+## Spring 기본
+
+<details>
+<summary>Spring과 Spring Boot의 차이는?</summary>
+
+<hr>
+
+Spring은 IoC/DI, AOP, 트랜잭션 추상화를 제공하는 프레임워크이고, Spring Boot는 그 위에서 설정 부담을 줄여 바로 실행할 수 있게 만든 도구
+
+- **자동 설정**: 클래스패스의 라이브러리와 설정 값을 보고 필요한 빈(EntityManagerFactory, 트랜잭션 매니저 등)을 만듦. 같은 빈을 직접 등록하면 자동 설정은 물러남
+- **스타터 의존성**: 함께 쓰는 라이브러리를 묶어 제공
+- **내장 서버**: 톰캣이 포함되어 `main` 메서드 실행만으로 서버가 뜸. 순수 Spring 웹 애플리케이션은 서버를 따로 준비
+- `@Transactional`은 Spring Framework의 기능. Boot 없이 쓰려면 트랜잭션 매니저 등을 직접 설정
+- `@SpringBootApplication` = `@ComponentScan` + `@Configuration` + `@EnableAutoConfiguration`
+
+<hr>
+</details>
+
 ## JPA
 
 <details>
